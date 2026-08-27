@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recognize custom gestures</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <span class="brand">✋ Gesture Recognition</span>
+        <a href="/index.html">1 · Predefined</a>
+        <a href="/custom.html">2 · Custom gestures</a>
+        <a href="/recognize.html" class="active">3 · Recognize custom</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Recognize custom gestures</h1>
+      <p class="subtitle">
+        Landmarks are matched with kNN against the samples stored in SQLite. Hits
+        are logged to the browser console and turn the frame green.
+      </p>
+
+      <div class="layout" style="grid-template-columns: 1fr 340px">
+        <section>
+          <div class="camera-frame" id="camera-frame">
+            <canvas id="canvas"></canvas>
+            <video id="video" playsinline muted></video>
+            <div class="badge" id="badge">Idle</div>
+            <div class="placeholder" id="placeholder">
+              Press “Start camera” to begin recognizing.
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="primary" id="start">Start camera</button>
+            <button class="danger" id="stop" disabled>Stop camera</button>
+          </div>
+
+          <div class="panel" style="margin-top: 16px">
+            <h2>Recognition log</h2>
+            <div class="log" id="log"></div>
+          </div>
+        </section>
+
+        <section>
+          <div class="panel">
+            <h2>Settings</h2>
+
+            <div class="slider-row">
+              <label for="threshold" style="margin: 0; width: 76px">Threshold</label>
+              <input type="range" id="threshold" min="0.2" max="2.5" step="0.05" value="1.20" />
+              <span class="value" id="threshold-value">1.20</span>
+            </div>
+
+            <div class="slider-row">
+              <label for="k" style="margin: 0; width: 76px">k</label>
+              <input type="range" id="k" min="1" max="15" step="1" value="5" />
+              <span class="value" id="k-value">5</span>
+            </div>
+
+            <div class="slider-row">
+              <label for="frames" style="margin: 0; width: 76px">Stable&nbsp;frames</label>
+              <input type="range" id="frames" min="1" max="10" step="1" value="4" />
+              <span class="value" id="frames-value">4</span>
+            </div>
+
+            <p class="subtitle" style="margin: 6px 0 0; font-size: 12px">
+              A lower threshold means stricter matching and fewer false positives.
+              Watch the live distance below and set it just above what your own
+              gestures score.
+            </p>
+          </div>
+
+          <div class="panel" style="margin-top: 16px">
+            <h2>Live output</h2>
+            <div class="readout">
+              <span class="key">Recognized</span><span class="val" id="out-name">—</span>
+            </div>
+            <div class="readout">
+              <span class="key">Nearest class</span><span class="val" id="out-best">—</span>
+            </div>
+            <div class="readout">
+              <span class="key">Distance</span><span class="val" id="out-distance">—</span>
+            </div>
+            <div class="readout">
+              <span class="key">Confidence</span><span class="val" id="out-confidence">—</span>
+            </div>
+            <div class="readout">
+              <span class="key">Votes</span><span class="val" id="out-votes">—</span>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top: 16px">
+            <h2>Trained gestures</h2>
+            <ul class="gesture-list" id="trained"></ul>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="/js/recognize.js"></script>
+  </body>
+</html>

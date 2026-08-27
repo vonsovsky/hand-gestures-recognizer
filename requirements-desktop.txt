@@ -1,0 +1,4 @@
+# Only needed for the original desktop scripts (recognize.py, train.py).
+# The web app does its vision work in the browser and needs neither of these.
+opencv-python
+mediapipe==0.10.21

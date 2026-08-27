@@ -1,0 +1,46 @@
+# Fly.io configuration.
+
+app = "hand-gestures-recognizer"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  GESTURES_DB = "/data/gestures.db"
+
+# SQLite lives here. Without this volume every deploy would start from an empty
+# database and all trained gestures would be lost.
+[mounts]
+  source = "gesture_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+
+  # A volume attaches to exactly one machine, and SQLite has a single writer, so
+  # this app must never scale past one instance. Deploy with `--ha=false` too;
+  # Fly otherwise creates a second machine for high availability, and the spare
+  # would fail to attach the volume.
+  min_machines_running = 0
+  max_machines_running = 1
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+
+  # WebSocket connections are long-lived, so count connections rather than
+  # requests when deciding whether the machine is busy.
+  [http_service.concurrency]
+    type = "connections"
+    soft_limit = 40
+    hard_limit = 60
+
+  [[http_service.checks]]
+    path = "/healthz"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

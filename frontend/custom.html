@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Custom gestures</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <span class="brand">✋ Gesture Recognition</span>
+        <a href="/index.html">1 · Predefined</a>
+        <a href="/custom.html" class="active">2 · Custom gestures</a>
+        <a href="/recognize.html">3 · Recognize custom</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Custom gestures</h1>
+      <p class="subtitle">
+        Add your own gestures and train each one from 10 captured hand positions.
+        Everything is stored in SQLite — same data train.py wrote to gestures.csv.
+      </p>
+
+      <div class="controls" style="margin: 0 0 18px">
+        <button class="primary" id="add">+ New gesture</button>
+        <button id="refresh">Refresh</button>
+      </div>
+
+      <ul class="gesture-list" id="gesture-list"></ul>
+      <div class="empty-state hidden" id="empty">
+        No custom gestures yet. Create one to get started.
+      </div>
+    </main>
+
+    <!-- Create / rename ---------------------------------------------------->
+    <div class="modal-backdrop hidden" id="edit-modal">
+      <div class="modal">
+        <h2 id="edit-title">New gesture</h2>
+
+        <div class="field">
+          <label for="edit-name">Name</label>
+          <input type="text" id="edit-name" placeholder="e.g. Rock" maxlength="64" />
+        </div>
+
+        <div class="field">
+          <label for="edit-description">Description (optional)</label>
+          <input type="text" id="edit-description" placeholder="How to hold your hand" />
+        </div>
+
+        <div class="modal-actions">
+          <button id="edit-cancel">Cancel</button>
+          <button class="primary" id="edit-save">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Training ----------------------------------------------------------->
+    <div class="modal-backdrop hidden" id="train-modal">
+      <div class="modal">
+        <h2 id="train-title">Train gesture</h2>
+
+        <div class="camera-frame" id="train-frame">
+          <canvas id="train-canvas"></canvas>
+          <video id="train-video" playsinline muted></video>
+          <div class="badge" id="train-badge">Starting camera…</div>
+          <div class="overlay hidden" id="train-overlay">
+            <div class="countdown" id="train-countdown">3</div>
+            <div id="train-overlay-text">Get ready…</div>
+          </div>
+        </div>
+
+        <div class="shots" id="train-shots"></div>
+
+        <div class="controls">
+          <button class="primary" id="train-capture" disabled>Capture position</button>
+          <button id="train-auto">Auto-capture all 10</button>
+          <button id="train-reset">Reset</button>
+          <span class="tag" id="train-hand">No hand detected</span>
+        </div>
+
+        <div class="modal-actions">
+          <button id="train-cancel">Cancel</button>
+          <button class="primary" id="train-save" disabled>Save 10 positions</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/custom.js"></script>
+  </body>
+</html>

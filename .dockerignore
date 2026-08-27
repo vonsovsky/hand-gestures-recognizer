@@ -1,0 +1,22 @@
+.venv/
+venv/
+vendor/
+__pycache__/
+**/__pycache__/
+*.pyc
+.idea/
+.git/
+.DS_Store
+
+# Never ship a local database into the image; production reads the volume.
+*.db
+gestures.db
+
+# Desktop-only scripts and their deps have no place in the web image.
+recognize.py
+train.py
+requirements-desktop.txt
+
+test_api.py
+README.md
+fly.toml

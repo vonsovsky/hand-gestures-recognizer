@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+vendor/
+
+# The database is generated at runtime and belongs on the Fly volume, never in
+# git — committing it would also publish whatever gestures were trained locally.
+*.db
+*.db-journal
+*.db-wal
+
+# Secrets. The Fly API token belongs in a GitHub Actions secret and nowhere else.
+.env
+.env.*
+*.pem
+fly.secrets
+.fly/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

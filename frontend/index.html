@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Predefined gestures</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <span class="brand">✋ Gesture Recognition</span>
+        <a href="/index.html" class="active">1 · Predefined</a>
+        <a href="/custom.html">2 · Custom gestures</a>
+        <a href="/recognize.html">3 · Recognize custom</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Predefined gestures</h1>
+      <p class="subtitle">
+        Pick a gesture from the list, then show it to the camera. The frame turns
+        green whenever <code>gesture_recognizer.task</code> recognizes it.
+      </p>
+
+      <div class="layout">
+        <section class="panel">
+          <h2>Gesture list</h2>
+          <ul class="gesture-list" id="gesture-list"></ul>
+        </section>
+
+        <section>
+          <div class="camera-frame" id="camera-frame">
+            <canvas id="canvas"></canvas>
+            <video id="video" playsinline muted></video>
+            <div class="badge" id="badge">Idle</div>
+            <div class="placeholder" id="placeholder">
+              Select a gesture on the left to turn on the camera.
+            </div>
+          </div>
+
+          <div class="controls">
+            <button id="stop" class="danger" disabled>Stop camera</button>
+            <div class="slider-row" style="margin: 0; flex: 1; min-width: 220px">
+              <label for="min-score" style="margin: 0">Min. score</label>
+              <input type="range" id="min-score" min="0.3" max="0.95" step="0.05" value="0.6" />
+              <span class="value" id="min-score-value">0.60</span>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top: 16px">
+            <h2>Live output</h2>
+            <div class="readout">
+              <span class="key">Target</span><span class="val" id="out-target">—</span>
+            </div>
+            <div class="readout">
+              <span class="key">Detected</span><span class="val" id="out-detected">—</span>
+            </div>
+            <div class="readout">
+              <span class="key">Score</span><span class="val" id="out-score">—</span>
+            </div>
+            <div class="readout">
+              <span class="key">Times recognized</span><span class="val" id="out-hits">0</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="/js/predefined.js"></script>
+  </body>
+</html>

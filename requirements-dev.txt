@@ -1,0 +1,3 @@
+# Test-only dependencies. httpx backs fastapi's TestClient.
+-r requirements.txt
+httpx>=0.27
